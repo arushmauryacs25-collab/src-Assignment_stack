@@ -1,0 +1,130 @@
+import java.util.Stack;
+import java.util.LinkedList;
+
+public class StackPractice {
+
+    // Task 1: Reverse a string using a stack
+    public static String flipText(String text) {
+        Stack<Character> charStack = new Stack<>();
+        for (char ch : text.toCharArray()) {
+            charStack.push(ch);
+        }
+        StringBuilder result = new StringBuilder();
+        while (!charStack.isEmpty()) {
+            result.append(charStack.pop());
+        }
+        return result.toString();
+    }
+
+    // Task 2: Palindrome check using a stack
+    public static boolean checkPalindrome(String input) {
+        String cleaned = input.replaceAll("\\s+", "").toLowerCase();
+        Stack<Character> holder = new Stack<>();
+        for (char ch : cleaned.toCharArray()) {
+            holder.push(ch);
+        }
+        for (char ch : cleaned.toCharArray()) {
+            if (ch != holder.pop()) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    // Task 3: Reverse a stack using a second stack
+    public static Stack<Integer> invertStack(Stack<Integer> source) {
+        Stack<Integer> target = new Stack<>();
+        while (!source.isEmpty()) {
+            target.push(source.pop());
+        }
+        return target;
+    }
+
+    // Task 4: Stack implemented with a linked list
+    static class ListBackedStack {
+        private final LinkedList<Integer> items = new LinkedList<>();
+
+        void push(int value) {
+            items.addLast(value);
+        }
+
+        int pop() {
+            if (items.isEmpty()) {
+                System.out.println("Cannot pop: stack is empty");
+                return -1;
+            }
+            return items.removeLast();
+        }
+
+        int peek() {
+            return items.isEmpty() ? -1 : items.getLast();
+        }
+
+        int size() {
+            return items.size();
+        }
+
+        boolean isEmpty() {
+            return items.isEmpty();
+        }
+
+        void show() {
+            System.out.println(items);
+        }
+
+        int getMiddle() {
+            if (items.isEmpty()) {
+                return -1;
+            }
+            return items.get(items.size() / 2);
+        }
+    }
+
+    public static void main(String[] args) {
+        // Basic stack operations
+        System.out.println("=== Basic Stack Operations ===");
+        Stack<Integer> numbers = new Stack<>();
+        numbers.push(10);
+        numbers.push(20);
+        numbers.push(30);
+        System.out.println("Current stack: " + numbers);
+        System.out.println("Top element: " + numbers.peek());
+        System.out.println("Removed element: " + numbers.pop());
+        System.out.println("Stack now: " + numbers);
+        System.out.println("Total elements: " + numbers.size());
+        System.out.println("Empty? " + numbers.isEmpty());
+
+        // Task 1
+        System.out.println("\n=== String Reversal ===");
+        String word = "HELLO";
+        System.out.println("Input: " + word);
+        System.out.println("Output: " + flipText(word));
+
+        // Task 2
+        System.out.println("\n=== Palindrome Check ===");
+        String candidate = "MADAM";
+        System.out.println(candidate + " is a palindrome? " + checkPalindrome(candidate));
+
+        // Task 3
+        System.out.println("\n=== Stack Reversal ===");
+        Stack<Integer> sample = new Stack<>();
+        sample.push(10);
+        sample.push(20);
+        sample.push(30);
+        System.out.println("Before: " + sample);
+        Stack<Integer> flipped = invertStack(sample);
+        System.out.println("After: " + flipped);
+
+        // Task 4
+        System.out.println("\n=== Middle Element (Linked List Stack) ===");
+        ListBackedStack linkedStack = new ListBackedStack();
+        for (int val = 10; val <= 50; val += 10) {
+            linkedStack.push(val);
+        }
+        System.out.print("Contents: ");
+        linkedStack.show();
+        System.out.println("Middle: " + linkedStack.getMiddle());
+        System.out.println("Top: " + linkedStack.peek());
+        System.out.println("Size: " + linkedStack.size());
+    }
+}
